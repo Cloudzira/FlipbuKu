@@ -207,10 +207,8 @@
       schedule();
     })();
 
-const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: https://abcdxyz.supabase.co
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBhbXZwY21rcmRnZGJ5c2t3emNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1MzEyNTksImV4cCI6MjEwNzEwNzI1OX0.x1yL91WU7UBzbcJH79dEW_xC1EkfCZwYQ-Ofx-do8Oo';
-
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Klien database & login disediakan oleh firebase-db.js
+    // (variabel global: window.dbClient)
 
     let catalogData = [];
     let pageFlipInstance = null;
@@ -378,7 +376,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
 
     const BOOK_ORDER_STORAGE_KEY = 'flipbuku_book_order';
 
-    supabaseClient.auth.onAuthStateChange((event, session) => {
+    dbClient.auth.onAuthStateChange((event, session) => {
       currentUser = session?.user || null;
       if (pendingAdmin) {
         pendingAdmin = false;
@@ -389,7 +387,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
     document.addEventListener("DOMContentLoaded", () => {
       renderCatalogFromCache();
       restoreFromHash(false);   // pulihkan posisi (baca buku / Al-Quran / Cloudzone) dari alamat halaman
-      loadCatalogFromSupabase().catch(() => {}).then(() => restoreFromHash(true));
+      loadCatalogFromServer().catch(() => {}).then(() => restoreFromHash(true));
 
       // Siapkan PDF.js & PageFlip saat browser idle agar klik buku pertama tidak menunggu unduhan library
       const connection = navigator.connection || {};
@@ -629,7 +627,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
       }
     }
 
-    // Menampilkan katalog dari cache lokal lebih dulu, data terbaru menyusul dari Supabase
+    // Menampilkan katalog dari cache lokal lebih dulu, data terbaru menyusul dari server
     function renderCatalogFromCache() {
       try {
         const cached = JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY) || 'null');
@@ -662,13 +660,13 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
       renderCatalogGrid(catalogData);
     }
 
-    async function loadCatalogFromSupabase() {
+    async function loadCatalogFromServer() {
       const grid = document.getElementById('catalog-grid');
       if (catalogData.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-12 text-indigo-300/70"><i class="fa-solid fa-circle-notch fa-spin text-2xl text-indigo-400"></i><p class="mt-2 text-sm">Mengambil koleksi flipbook...</p></div>`;
       }
 
-      let { data, error } = await supabaseClient
+      let { data, error } = await dbClient
         .from('flipbooks')
         .select('*, sort_order')
         .order('created_at', { ascending: false });
@@ -676,7 +674,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
       sortOrderAvailable = !error;
       if (error && /sort_order/i.test(error.message)) {
         sortOrderAvailable = false;
-        ({ data, error } = await supabaseClient
+        ({ data, error } = await dbClient
           .from('flipbooks')
           .select('*')
           .order('created_at', { ascending: false }));
@@ -1516,7 +1514,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
       btn.disabled = true;
       btn.innerText = "Memproses...";
 
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      const { data, error } = await dbClient.auth.signInWithPassword({ email, password });
 
       btn.disabled = false;
       btn.innerText = "Masuk Cloudzone";
@@ -1530,7 +1528,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
     }
 
     async function logoutAdmin() {
-      await supabaseClient.auth.signOut();
+      await dbClient.auth.signOut();
       switchView('catalog');
     }
 
@@ -1561,7 +1559,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
       try {
         const pdfUrl = githubUrlInput;
 
-        const { error: dbError } = await supabaseClient
+        const { error: dbError } = await dbClient
           .from('flipbooks')
           .insert([{ 
             title, 
@@ -1578,7 +1576,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
         
         pdfCache.clear();
 
-        await loadCatalogFromSupabase();
+        await loadCatalogFromServer();
         renderAdminTable();
 
       } catch (err) {
@@ -1772,7 +1770,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
         // Hanya kirim baris yang nilai sort_order-nya berubah
         const changed = catalogData.filter(book => previousSortOrder.get(String(book.id)) !== book.sort_order);
         const results = await Promise.all(changed.map(book =>
-          supabaseClient
+          dbClient
             .from('flipbooks')
             .update({ sort_order: book.sort_order })
             .eq('id', book.id)
@@ -1782,7 +1780,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
         const failed = results.find(r => r.error);
         if (failed) throw new Error(failed.error.message);
         if (results.some(r => !r.data || r.data.length === 0)) {
-          throw new Error('Tidak ada baris yang diperbarui. Periksa policy UPDATE/SELECT RLS pada tabel flipbooks.');
+          throw new Error('Tidak ada baris yang diperbarui. Periksa Firestore Security Rules.');
         }
       } catch (error) {
         // Kembalikan tampilan, lalu muat ulang dari database supaya sinkron bila sebagian update sempat masuk
@@ -1790,7 +1788,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
         renderAdminTable();
         filterCatalog();
         alert('Gagal menyimpan urutan baru: ' + error.message);
-        await loadCatalogFromSupabase();
+        await loadCatalogFromServer();
         renderAdminTable();
       } finally {
         isSavingOrder = false;
@@ -1834,7 +1832,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
         return;
       }
 
-      const { data: updatedRows, error } = await supabaseClient
+      const { data: updatedRows, error } = await dbClient
         .from('flipbooks')
         .update({ title, category, description, reading_direction })
         .eq('id', id)
@@ -1846,7 +1844,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
       }
 
       if (!updatedRows || updatedRows.length === 0) {
-        alert('Tidak ada data yang diperbarui. Periksa policy UPDATE/SELECT RLS pada tabel flipbooks.');
+        alert('Tidak ada data yang diperbarui. Periksa Firestore Security Rules.');
         return;
       }
 
@@ -1860,14 +1858,14 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
       renderAdminTable();
       renderCatalogGrid(catalogData);
       pdfCache.delete(id);
-      await loadCatalogFromSupabase();
+      await loadCatalogFromServer();
       renderAdminTable();
     }
 
     async function deleteFlipbook(id) {
       if (!confirm("Apakah Anda yakin ingin menghapus flipbook ini?")) return;
 
-      const { error } = await supabaseClient
+      const { error } = await dbClient
         .from('flipbooks')
         .delete()
         .eq('id', id);
@@ -1876,7 +1874,7 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
         alert("Gagal menghapus: " + error.message);
       } else {
         pdfCache.delete(id);
-        loadCatalogFromSupabase();
+        loadCatalogFromServer();
         renderAdminTable();
       }
     }

@@ -2,11 +2,11 @@
  * - App shell (index.html, aset aplikasi, ikon, manifest) di-cache agar aplikasi cepat dibuka & tetap tampil saat offline.
  * - File inti (html/css/js) memakai "jaringan dulu": setiap ada versi baru di hosting, langsung terpakai.
  *   Cache hanya jadi cadangan saat offline.
- * - Library CDN (FontAwesome, Google Fonts, PDF.js, StPageFlip, Supabase JS) di-cache saat pertama dipakai.
- * - Data Supabase, file PDF, dan panel Al-Quran TIDAK di-cache (selalu langsung ke jaringan).
+ * - Library CDN (FontAwesome, Google Fonts, PDF.js, StPageFlip, Firebase JS) di-cache saat pertama dipakai.
+ * - Data Firebase, file PDF, dan panel Al-Quran TIDAK di-cache (selalu langsung ke jaringan).
  * Ubah VERSION setiap kali Anda mengunggah perubahan besar supaya cache lama dibuang.
  */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const SHELL_CACHE = 'flipbuku-shell-' + VERSION;
 const CDN_CACHE = 'flipbuku-cdn-' + VERSION;
 
@@ -14,6 +14,7 @@ const SHELL_FILES = [
   './',
   './index.html',
   './app.js',
+  './firebase-db.js',
   './styles.css',
   './manifest.webmanifest',
   './icon-32.png',
@@ -29,6 +30,7 @@ const FRESH_FIRST = /\.(?:html|css|js|webmanifest|json)$/i;
 const CDN_HOSTS = [
   'cdnjs.cloudflare.com',
   'cdn.jsdelivr.net',
+  'www.gstatic.com',
   'fonts.googleapis.com',
   'fonts.gstatic.com'
 ];
@@ -122,5 +124,5 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3) Lainnya (Supabase, PDF, Al-Quran, dll): langsung ke jaringan, tanpa cache
+  // 3) Lainnya (Firebase, PDF, Al-Quran, dll): langsung ke jaringan, tanpa cache
 });

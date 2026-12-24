@@ -30,8 +30,11 @@
 
   <!-- PDF.js & StPageFlip tidak dimuat di awal: keduanya di-load sesuai kebutuhan (lihat ensurePdfJs / ensurePageFlip) -->
 
-  <!-- Supabase JS Client v2 -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-db.js"></script>
 
   <!-- Google Fonts (Inter) -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -448,9 +451,9 @@ notify pgrst, 'reload schema';</pre>
         <h3>Data yang disimpan di perangkat Anda</h3>
         <p>Browser menyimpan status masuk passcode, halaman terakhir yang dibaca, pengaturan tampilan, serta salinan daftar buku dan berkas aplikasi agar lebih cepat dibuka. Data ini dapat dihapus lewat pengaturan browser.</p>
         <h3>Akun admin</h3>
-        <p>Email dan kata sandi admin dikirim ke Supabase untuk proses masuk. Pembaca tidak perlu membuat akun.</p>
+        <p>Email dan kata sandi admin dikirim ke Firebase (Google) untuk proses masuk. Pembaca tidak perlu membuat akun.</p>
         <h3>Layanan pihak ketiga</h3>
-        <p>Aplikasi memuat data dan berkas dari Supabase, GitHub, Google Fonts, cdnjs, jsDelivr, dan penyedia berkas buku. Penyedia tersebut dapat mencatat data teknis seperti alamat IP sesuai kebijakan masing-masing.</p>
+        <p>Aplikasi memuat data dan berkas dari Firebase, GitHub, Google Fonts, cdnjs, jsDelivr, dan penyedia berkas buku. Penyedia tersebut dapat mencatat data teknis seperti alamat IP sesuai kebijakan masing-masing.</p>
         <h3>Perubahan kebijakan</h3>
         <p>Kebijakan ini dapat diperbarui. Versi terbaru selalu tersedia di halaman ini.</p>
         <p>Pertanyaan dapat dikirim ke <a href="mailto:info@eduin.id">info@eduin.id</a>.</p>
