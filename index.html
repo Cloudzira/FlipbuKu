@@ -89,8 +89,9 @@
       <div class="splash-bar"></div>
     </div>
     <div class="splash-footer">
-      <footer style="text-align: center; font-size: 11px; color: #94a3b8; font-family: sans-serif;">
-        <p>Crafted with <span style="color: #ff007f;">♥</span> by <span style="color: #00f2fe; font-weight: 600; text-shadow: 0 0 10px rgba(0,242,254,0.4);">Kurniapedia</span> 2026</p>
+      <footer class="ft">
+        <p>© 2026 FlipbuKu. All Rights Reserved.</p>
+        <p>eduin.id Ecosystem</p>
       </footer>
     </div>
   </div>
@@ -120,8 +121,22 @@
       </div>
     </div>
     <div class="gate-footer">
-      <footer style="text-align: center; font-size: 11px; color: #94a3b8; font-family: sans-serif;">
-        <p>Crafted with <span style="color: #ff007f;">♥</span> by <span style="color: #00f2fe; font-weight: 600; text-shadow: 0 0 10px rgba(0,242,254,0.4);">Kurniapedia</span> 2026</p>
+      <footer class="ft">
+        <p class="ft-about">FlipbuKu berisi Bahan Ajar Tartili yang disusun oleh LPP Al Irsyad Purwokerto.</p>
+        <small><button type="button" onclick="openLegal('dlg-privasi')">Kebijakan Privasi</button> · <button type="button" onclick="openLegal('dlg-syarat')">Syarat Layanan</button></small>
+        <p>© 2026 FlipbuKu. All Rights Reserved.</p>
+        <p>eduin.id Ecosystem</p>
+        <nav aria-label="Kontak eduin.id">
+          <a href="mailto:info@eduin.id" aria-label="Email" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+          <a href="https://eduin.id" aria-label="Website" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+          </a>
+          <a href="https://instagram.com/edu.in.id" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>
+          </a>
+        </nav>
       </footer>
     </div>
   </div>
@@ -142,21 +157,21 @@
     </div>
 
     <div class="flex items-center space-x-2 sm:space-x-3">
-      <!-- TOMBOL KUNCI (kembali ke halaman login passcode) -->
-      <button id="nav-lock-btn" onclick="lockApp()" aria-label="Kunci aplikasi" title="Kunci aplikasi" class="w-8 h-8 rounded-xl text-xs bg-white/10 hover:bg-white/20 text-white transition flex items-center justify-center border border-white/20">
-        <i class="fa-solid fa-lock"></i>
-      </button>
       <!-- TOMBOL INSTALL APLIKASI (tersembunyi sampai browser mengizinkan install) -->
       <button id="nav-install-btn" onclick="installApp()" aria-label="Install aplikasi FlipbuKu" style="display:none" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 text-white transition items-center gap-1.5 border border-white/20">
         <i class="fa-solid fa-download"></i> <span class="nav-label">Install</span>
       </button>
-      <!-- TOMBOL AL-QURAN (gaya sama dengan tombol Admin/Cloudzone) -->
+      <!-- TOMBOL AL-QURAN (gaya sama dengan tombol Admin) -->
       <button id="nav-quran-btn" onclick="toggleQuran()" aria-label="Buka Al-Quran" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white transition flex items-center gap-1.5 shadow-lg shadow-indigo-600/30 border border-indigo-400/30">
         <i id="nav-quran-icon" class="fa-solid fa-book-quran"></i> <span id="nav-quran-text" class="nav-label">Al-Quran</span>
       </button>
-      <!-- PERBEDAAN 1: ICON KATALOG MENGGUNAKAN GRID/ICONS KHUSUS KATALOG -->
-      <button id="nav-admin-btn" onclick="openAdminModalOrView()" aria-label="Cloudzone (Admin)" title="Cloudzone" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white transition flex items-center gap-1.5 shadow-lg shadow-indigo-600/30 border border-indigo-400/30">
-        <i class="fa-solid fa-user-shield"></i> <span id="admin-btn-text" class="nav-label">Admin</span>
+      <!-- TOMBOL KUNCI (kembali ke halaman login passcode) -->
+      <button id="nav-lock-btn" onclick="lockApp()" aria-label="Kunci aplikasi" title="Kunci aplikasi" class="w-8 h-8 rounded-xl text-xs bg-white/10 hover:bg-white/20 text-white transition flex items-center justify-center border border-white/20">
+        <i class="fa-solid fa-lock"></i>
+      </button>
+      <!-- TOMBOL ADMIN (ikon saja) -->
+      <button id="nav-admin-btn" onclick="openAdminModalOrView()" aria-label="Admin" title="Admin" class="w-8 h-8 rounded-xl text-xs bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white transition flex items-center justify-center shadow-lg shadow-indigo-600/30 border border-indigo-400/30">
+        <i class="fa-solid fa-user-shield"></i>
       </button>
     </div>
   </nav>
@@ -189,14 +204,22 @@
 
       <!-- Bagian Bawah Halaman (Social Media & Footer) -->
       <div class="space-y-4 pt-6 border-t border-white/5">
-        <div id="socialMediaRow" style="display: flex; align-items: center; justify-content: center; gap: 12px;">
-          <a href="https://instagram.com/kurniapedia" target="_blank" class="glass-panel kurnia-icon ig"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://tiktok.com/@kurniapedia" target="_blank" class="glass-panel kurnia-icon tt"><i class="fa-brands fa-tiktok"></i></a>
-          <a href="https://www.youtube.com/@kurniapedia" target="_blank" class="glass-panel kurnia-icon yt"><i class="fa-brands fa-youtube"></i></a>
-          <a href="https://wa.me/+6285870906050" target="_blank" class="glass-panel kurnia-icon wa"><i class="fa-brands fa-whatsapp"></i></a>
-        </div>
-        <footer style="text-align: center; font-size: 11px; color: #94a3b8; font-family: sans-serif;">
-          <p>Crafted with <span style="color: #ff007f;">♥</span> by <span style="color: #00f2fe; font-weight: 600; text-shadow: 0 0 10px rgba(0,242,254,0.4);">Kurniapedia</span> 2026</p>
+        <footer class="ft">
+          <p class="ft-about">FlipbuKu berisi Bahan Ajar Tartili yang disusun oleh LPP Al Irsyad Purwokerto.</p>
+          <small><button type="button" onclick="openLegal('dlg-privasi')">Kebijakan Privasi</button> · <button type="button" onclick="openLegal('dlg-syarat')">Syarat Layanan</button></small>
+          <p>© 2026 FlipbuKu. All Rights Reserved.</p>
+          <p>eduin.id Ecosystem</p>
+          <nav aria-label="Kontak eduin.id">
+            <a href="mailto:info@eduin.id" aria-label="Email" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </a>
+            <a href="https://eduin.id" aria-label="Website" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+            </a>
+            <a href="https://instagram.com/edu.in.id" aria-label="Instagram" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>
+            </a>
+          </nav>
         </footer>
       </div>
     </section>
@@ -412,6 +435,50 @@ notify pgrst, 'reload schema';</pre>
       <span class="text-xs text-indigo-200/80">Memuat Al-Quran..</span>
     </div>
   </div>
+
+  <!-- POPUP KEBIJAKAN PRIVASI & SYARAT LAYANAN -->
+  <dialog id="dlg-privasi" class="legal" aria-labelledby="dlg-privasi-t" onclick="if(event.target===this)this.close()">
+    <div class="legal-box">
+      <div class="legal-head">
+        <h2 id="dlg-privasi-t">Kebijakan Privasi</h2>
+        <button type="button" onclick="this.closest('dialog').close()" aria-label="Tutup"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="legal-body">
+        <p>FlipbuKu berisi Bahan Ajar Tartili yang disusun oleh LPP Al Irsyad Purwokerto. FlipbuKu merupakan bagian dari eduin.id Ecosystem.</p>
+        <h3>Data yang disimpan di perangkat Anda</h3>
+        <p>Browser menyimpan status masuk passcode, halaman terakhir yang dibaca, pengaturan tampilan, serta salinan daftar buku dan berkas aplikasi agar lebih cepat dibuka. Data ini dapat dihapus lewat pengaturan browser.</p>
+        <h3>Akun admin</h3>
+        <p>Email dan kata sandi admin dikirim ke Supabase untuk proses masuk. Pembaca tidak perlu membuat akun.</p>
+        <h3>Layanan pihak ketiga</h3>
+        <p>Aplikasi memuat data dan berkas dari Supabase, GitHub, Google Fonts, cdnjs, jsDelivr, dan penyedia berkas buku. Penyedia tersebut dapat mencatat data teknis seperti alamat IP sesuai kebijakan masing-masing.</p>
+        <h3>Perubahan kebijakan</h3>
+        <p>Kebijakan ini dapat diperbarui. Versi terbaru selalu tersedia di halaman ini.</p>
+        <p>Pertanyaan dapat dikirim ke <a href="mailto:info@eduin.id">info@eduin.id</a>.</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="dlg-syarat" class="legal" aria-labelledby="dlg-syarat-t" onclick="if(event.target===this)this.close()">
+    <div class="legal-box">
+      <div class="legal-head">
+        <h2 id="dlg-syarat-t">Syarat Layanan</h2>
+        <button type="button" onclick="this.closest('dialog').close()" aria-label="Tutup"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="legal-body">
+        <p>FlipbuKu berisi Bahan Ajar Tartili yang disusun oleh LPP Al Irsyad Purwokerto. FlipbuKu merupakan bagian dari eduin.id Ecosystem.</p>
+        <h3>Penggunaan</h3>
+        <p>FlipbuKu disediakan untuk kegiatan belajar dan mengajar Tartili.</p>
+        <h3>Hak cipta</h3>
+        <p>Dilarang menyalin, memperbanyak, menjual, atau menyebarluaskan bahan ajar tanpa izin tertulis dari pemegang haknya.</p>
+        <h3>Akses</h3>
+        <p>Jagalah kerahasiaan passcode dan jangan membagikannya kepada pihak yang tidak berhak.</p>
+        <h3>Ketersediaan layanan</h3>
+        <p>Layanan dapat berubah atau terhenti sementara, misalnya karena pemeliharaan atau gangguan jaringan.</p>
+        <h3>Perubahan syarat</h3>
+        <p>Syarat ini dapat diperbarui. Dengan terus memakai FlipbuKu, Anda menyetujui versi terbaru.</p>
+        <p>Pertanyaan dapat dikirim ke <a href="mailto:info@eduin.id">info@eduin.id</a>.</p>
+      </div>
+    </div>
+  </dialog>
 
   <!-- JAVASCRIPT ENGINE -->
   

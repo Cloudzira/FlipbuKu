@@ -188,7 +188,7 @@
       function fit() {
         nav.classList.remove('nav-compact', 'nav-tight');
         if (!overflows()) return;
-        nav.classList.add('nav-compact');          // 1) tombol Al-Quran / Cloudzone / Install jadi ikon saja
+        nav.classList.add('nav-compact');          // 1) tombol Al-Quran / Install jadi ikon saja
         if (!overflows()) return;
         nav.classList.add('nav-tight');            // 2) layar sangat sempit: teks logo juga disembunyikan
       }
@@ -380,7 +380,6 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
 
     supabaseClient.auth.onAuthStateChange((event, session) => {
       currentUser = session?.user || null;
-      updateAdminNavUI();
       if (pendingAdmin) {
         pendingAdmin = false;
         if (currentUser) restoreAdminView(); else syncHash();
@@ -1502,13 +1501,10 @@ const SUPABASE_URL = 'https://pamvpcmkrdgdbyskwzcf.supabase.co'; // contoh: http
       document.getElementById('login-modal').classList.add('hidden');
     }
 
-    function updateAdminNavUI() {
-      const btnText = document.getElementById('admin-btn-text');
-      if (currentUser) {
-        btnText.innerText = "Cloudzone";
-      } else {
-        btnText.innerText = "Cloudzone";
-      }
+    function openLegal(id) {
+      const d = document.getElementById(id);
+      d.showModal();
+      d.querySelector('.legal-body').scrollTop = 0;
     }
 
     async function handleLogin(e) {

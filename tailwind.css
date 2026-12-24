@@ -204,22 +204,6 @@
       transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .kurnia-icon {
-        width: 2rem;
-        height: 2rem;
-        border-radius: 9999px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #cbd5e1;
-        font-size: 0.75rem;
-        transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        text-decoration: none;
-    }
-    .kurnia-icon.ig:hover { color: #00f2fe; border-color: rgba(0, 242, 254, 0.6); box-shadow: 0 0 12px rgba(0,242,254,0.4); }
-    .kurnia-icon.tt:hover { color: #bd00ff; border-color: rgba(189, 0, 255, 0.6); box-shadow: 0 0 12px rgba(189,0,255,0.4); }
-    .kurnia-icon.yt:hover { color: #ff007f; border-color: rgba(255, 0, 127, 0.6); box-shadow: 0 0 12px rgba(255,0,127,0.4); }
-    .kurnia-icon.wa:hover { color: #00ff87; border-color: rgba(0, 255, 135, 0.6); box-shadow: 0 0 12px rgba(0,255,135,0.4); }
 
     /* Drag & Drop Styles for Admin Table */
     .drag-handle {
@@ -508,3 +492,31 @@
     body > nav button { white-space: nowrap; flex-shrink: 0; }
     body > nav.nav-compact .nav-label { display: none; }
     body > nav.nav-tight .nav-brand-text { display: none; }
+
+    /* ===== FOOTER eduin.id ===== */
+    .ft { text-align: center; color: #94a3b8; font-size: 13px; }
+    .ft p { margin: 2px; }
+    .ft .ft-about { max-width: 34rem; margin: 0 auto 10px; color: #cbd5e1; text-wrap: balance; }
+    #gate-screen .ft button, .ft button { text-decoration: underline; padding: 6px 2px; color: inherit; }
+    .ft nav { display: flex; justify-content: center; gap: 12px; }
+    .ft nav a { padding: 12px; }
+    .ft nav a:hover, .ft button:hover { color: #fff; }
+    .ft svg { display: block; }
+
+    /* ===== POPUP PRIVASI & SYARAT ===== */
+    .legal {
+      margin: auto; padding: 0; width: min(92vw, 34rem); max-height: 85dvh;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 20px;
+      background: #0f172a; color: #cbd5e1; overflow: hidden;
+    }
+    .legal[open] { display: flex; }
+    .legal::backdrop { background: rgba(2,6,23,0.78); }
+    .legal-box { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+    .legal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .legal-head h2 { font-size: 16px; font-weight: 600; color: #fff; }
+    .legal-head button { width: 40px; height: 40px; border-radius: 10px; }
+    .legal-head button:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .legal-body { overflow-y: auto; min-height: 0; touch-action: pan-y; padding: 16px 20px 20px; font-size: 13px; line-height: 1.65; }
+    .legal-body h3 { margin: 14px 0 2px; font-weight: 600; color: #fff; }
+    .legal-body > p:last-child { margin-top: 16px; }
+    .legal-body a { color: #a5b4fc; text-decoration: underline; }
