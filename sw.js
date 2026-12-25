@@ -6,7 +6,7 @@
  * - Data Firebase, file PDF, dan panel Al-Quran TIDAK di-cache (selalu langsung ke jaringan).
  * Ubah VERSION setiap kali Anda mengunggah perubahan besar supaya cache lama dibuang.
  */
-const VERSION = 'v2';
+const VERSION = 'v8';
 const SHELL_CACHE = 'flipbuku-shell-' + VERSION;
 const CDN_CACHE = 'flipbuku-cdn-' + VERSION;
 
@@ -16,6 +16,7 @@ const SHELL_FILES = [
   './app.js',
   './firebase-db.js',
   './styles.css',
+  './theme.css',
   './manifest.webmanifest',
   './icon-32.png',
   './icon-64.png',
