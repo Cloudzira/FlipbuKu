@@ -22,7 +22,7 @@
 
 (function () {
       // Hash SHA-256 dari passcode (bukan teks asli). Untuk ganti passcode, lihat petunjuk di bawah.
-      var EXPECTED = 'cd717ca55dcc11e4196f234d1de5b32f6689f8f3734c27bbd13b24ac473a74a7';
+      var EXPECTED = '25437ac334aa644b54eca2c2a14baa13adcbd5a31df5b7bfc8f2d0950b7fff61';
       var KEY = 'flipbuku_gate_ok', UNTIL = 'flipbuku_gate_until';
       var MAX_TRY = 5, LOCK_MS = 30000;
 
